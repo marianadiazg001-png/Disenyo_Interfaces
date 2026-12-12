@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio · Super Selectos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./Estilos/estructura.css">
+  <link rel="stylesheet" href="./Estilos/estilos.css">
+  <link rel="stylesheet" href="./Estilos/componentes.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <p class="cabecera_marca">Super Selectos</p>
+
+    <form class="buscador" action="#" method="get">
+      <label class="buscador_etiqueta" for="q">Buscar en la tienda</label>
+      <input class="buscador_campo" type="search" id="q" name="q" placeholder="Buscar productos">
+      <button class="buscador_boton" type="submit">Buscar</button>
+    </form>
+  </header>
+
+  <aside class="lateral">
+    <nav class="menu" aria-label="Navegación principal">
+      <ul class="menu_lista">
+        <li><a class="menu_enlace menu_enlace--activo" href="index.html">Inicio</a></li>
+        <li><a class="menu_enlace" href="novedades.html">Novedades</a></li>
+        <li><a class="menu_enlace" href="pedidos.html">Pedidos</a></li>
+        <li><a class="menu_enlace" href="favoritos.html">Tus favoritos</a></li>
+        <li><a class="menu_enlace" href="recetario.html">Recetario</a></li>
+        <li><a class="menu_enlace" href="ayuda.html">Ayuda</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="contenido">
+
+    <section class="bienvenida">
+      <h1 class="bienvenida_titulo">Super Selectos</h1>
+      <p class="bienvenida_texto">Tu compra de cada día, con ofertas que merecen la pena.</p>
+    </section>
+
+    <section class="accesos" aria-label="Accesos rápidos">
+      <article class="tarjeta tarjeta--pedido">
+        <img
+          class="tarjeta_imagen"
+          src="./Recursos/pexels-ivett-36142249.jpg"
+          srcset="img/tienda-600.jpg 600w,
+                  img/tienda-1200.jpg 1200w"
+          sizes="(max-width: 700px) 100vw, 400px"
+          alt="Estantería con frutas y verduras frescas en una tienda Super Selectos"
+          loading="lazy"
+          width="1200" height="800">
+        <h2 class="tarjeta_titulo">Estado último pedido</h2>
+        <p class="tarjeta_texto">En reparto · llega hoy</p>
+        <a class="menu_enlace" href="pedidos.html">Ver pedidos</a>
+      </article>
+
+      <article class="tarjeta tarjeta--tiendas">
+        <img
+          class="tarjeta_imagen"
+          src="./Recursos/pexels-nehemias-gomez-fotografia-538970468-20614095.jpg"
+          alt="Carrito de la compra lleno de productos de despensa"
+          loading="lazy"
+          width="800" height="600">
+        <h2 class="tarjeta_titulo">Nuestras tiendas</h2>
+        <p class="tarjeta_texto">Encuentra la más cercana</p>
+        <a class="menu_enlace" href="ayuda.html">Cómo llegar</a>
+      </article>
+
+      <article class="tarjeta tarjeta--ofertas">
+        <img
+          class="tarjeta_imagen"
+          src="./Recursos/pexels-rdne-7564282.jpg"
+          alt="Ingredientes preparados sobre una mesa para cocinar una receta"
+          loading="lazy"
+          width="800" height="600">
+        <h2 class="tarjeta_titulo">Ofertas</h2>
+        <p class="tarjeta_texto">Hasta un 40 % esta semana</p>
+        <a class="menu_enlace" href="novedades.html">Ver novedades</a>
+      </article>
+    </section>
+
+    <section class="multimedia" aria-label="Audio d

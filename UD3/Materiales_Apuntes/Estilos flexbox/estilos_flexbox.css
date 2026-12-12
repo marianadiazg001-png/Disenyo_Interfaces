@@ -1,0 +1,162 @@
+/* ==========================================================
+   Estilos generales de la página (nada de Flexbox aquí)
+   ========================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f2933;
+  background: #ffffff;
+}
+
+h1 { font-size: 1.8rem; margin-bottom: 0.25em; }
+h2 {
+  font-size: 1.25rem;
+  margin: 2.2em 0 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid #d9e2ec;
+}
+
+.intro, .nota { color: #52606d; }
+.nota { font-size: 0.9rem; margin: 0.4em 0 1em; }
+
+.ejemplo { margin-bottom: 1.4em; }
+
+.etiqueta {
+  margin: 0 0 0.4em;
+  font-size: 0.9rem;
+}
+
+code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #eef2f6;
+  font-size: 0.88em;
+}
+
+/* ==========================================================
+   EL CONTENEDOR FLEX (la clave de todo)
+   ========================================================== */
+.contenedor {
+  display: flex;                 /* ← aquí empieza Flexbox */
+  gap: 8px;
+  padding: 10px;
+  border: 2px dashed #829ab1;    /* borde punteado para ver los límites del contenedor */
+  background: #f5f8fa;
+}
+
+/* Las cajas hijas: solo estilo visual */
+.caja {
+  min-width: 56px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: #2b6cb0;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Contenedor con altura fija (necesario para ver align-items) */
+.alto { height: 160px; }
+
+/* Alturas distintas para las cajas (ejemplos de align-items) */
+.c1 { height: 40px; }
+.c2 { height: 70px; }
+.c3 { height: 100px; }
+
+/* ==========================================================
+   1. flex-direction  (orientación del eje principal)
+   ========================================================== */
+.fila             { flex-direction: row; }
+.fila-inversa     { flex-direction: row-reverse; }
+.columna          { flex-direction: column; }
+.columna-inversa  { flex-direction: column-reverse; }
+
+/* En columna las cajas no necesitan estirarse a lo ancho */
+.columna .caja,
+.columna-inversa .caja { align-self: flex-start; }
+
+/* ==========================================================
+   2. justify-content  (alinea en el eje PRINCIPAL)
+   ========================================================== */
+.j-start    { justify-content: flex-start; }
+.j-center   { justify-content: center; }
+.j-end      { justify-content: flex-end; }
+.j-between  { justify-content: space-between; }
+.j-around   { justify-content: space-around; }
+
+/* ==========================================================
+   3. align-items  (alinea en el eje TRANSVERSAL)
+   ========================================================== */
+.a-stretch { align-items: stretch; }     /* valor por defecto */
+.a-start   { align-items: flex-start; }
+.a-center  { align-items: center; }
+.a-end     { align-items: flex-end; }
+
+/* ==========================================================
+   4. Patrón real: cabecera
+   ========================================================== */
+.cabecera {
+  display: flex;
+  justify-content: space-between;  /* logo a un lado, menú al otro */
+  align-items: center;             /* todo centrado verticalmente */
+  padding: 14px 20px;
+  border-radius: 6px;
+  background: #1a365d;
+  color: #ffffff;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* El menú también es un contenedor flex (flex anidado) */
+.menu {
+  display: flex;
+  gap: 18px;
+}
+
+.menu a {
+  color: #bee3f8;
+  text-decoration: none;
+}
+
+.menu a:hover { color: #ffffff; text-decoration: underline; }
+
+/* ==========================================================
+   5. Centrar cualquier cosa
+   ========================================================== */
+.centrado {
+  justify-content: center;   /* centra en horizontal */
+  align-items: center;       /* centra en vertical */
+  height: 200px;             /* ← necesita una altura definida */
+}
+
+.sin-altura { height: auto; }   /* sin altura: no hay espacio vertical que repartir */
+
+.boton {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: #2b6cb0;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ==========================================================
+   6. Con column, los ejes se intercambian
+   ========================================================== */
+.columna-intercambio {
+  height: 240px;                /* más alto que las 3 cajas, para que sobre espacio */
+  flex-direction: column;       /* el eje principal pasa a ser vertical */
+  justify-content: flex-end;    /* ahora mueve en VERTICAL: abajo */
+  align-items: flex-start;      /* ahora mueve en HORIZONTAL: a la izquierda */
+}

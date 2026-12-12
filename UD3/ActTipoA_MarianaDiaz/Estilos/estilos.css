@@ -1,0 +1,115 @@
+body {
+  font-family: "El Messiri", Arial, sans-serif;
+  color: #130303;
+  background-color: #fafafa;
+}
+
+.cabecera {
+  background-color: #130303;
+}
+
+.cabecera_marca {
+  margin: 0;
+  font-family: "Shippori Mincho", Georgia, serif;
+  font-size: 24px;
+  color: #f7e733;
+}
+
+.buscador_campo {
+  padding: 8px;
+  font-family: "El Messiri", Arial, sans-serif;
+  font-size: 15px;
+  border: 2px solid #bfc0c0;
+  border-radius: 20px;
+}
+
+.buscador_etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.lateral {
+  background-color: white;
+  border: 2px solid #130303;
+  border-radius: 15px;
+}
+
+.menu .menu_enlace {
+  display: block;
+  padding: 10px;
+  color: #130303;
+  text-decoration: none;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+.menu_lista li {
+  margin-bottom: 5px;
+}
+
+a.menu_enlace:hover {
+  background-color: #f4f4f4;
+  color: #f03a47;
+}
+
+.menu_enlace--activo {
+  background-color: #f7e733;
+  font-weight: bold;
+}
+
+.bienvenida_titulo {
+  font-family: "Shippori Mincho", Georgia, serif;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.bienvenida_texto {
+  font-size: 18px;
+  color: #65655e;
+  margin-bottom: 40px;
+}
+
+.tarjeta {
+  background-color: white;
+  border: 2px solid #130303;
+  border-radius: 15px;
+}
+
+.tarjeta_titulo {
+  font-family: "Shippori Mincho", Georgia, serif;
+  font-size: 22px;
+  margin: 0;
+}
+
+.tarjeta_texto {
+  font-size: 16px;
+  color: #65655e;
+  margin: 0;
+}
+
+.tarjeta--ofertas {
+  background-color: #f7e733;
+  border-color: #f03a47;
+}
+
+.tarjeta--ofertas .tarjeta_texto {
+  color: #130303;
+}
+
+.pie {
+  background-color: #130303;
+}
+
+.pie_texto {
+  color: #bfc0c0;
+  font-size: 14px;
+  margin: 0;
+}
+
+.galeria img {
+  border-radius: 15px;
+  border: 2px solid #130303;
+}

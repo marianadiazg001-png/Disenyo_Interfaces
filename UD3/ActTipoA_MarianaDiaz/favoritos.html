@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tus favoritos · Super Selectos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="./Estilos/estructura.css">
+  <link rel="stylesheet" href="./Estilos/estilos.css">
+  <link rel="stylesheet" href="./Estilos/componentes.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <p class="cabecera_marca">Super Selectos</p>
+    <form class="buscador" action="#" method="get">
+      <label class="buscador_etiqueta" for="q">Buscar en la tienda</label>
+      <input class="buscador_campo" type="search" id="q" name="q" placeholder="Buscar productos">
+      <button class="buscador_boton" type="submit">Buscar</button>
+    </form>
+  </header>
+
+  <aside class="lateral">
+    <nav class="menu" aria-label="Navegación principal">
+      <ul class="menu_lista">
+        <li><a class="menu_enlace" href="index.html">Inicio</a></li>
+        <li><a class="menu_enlace" href="novedades.html">Novedades</a></li>
+        <li><a class="menu_enlace" href="pedidos.html">Pedidos</a></li>
+        <li><a class="menu_enlace menu_enlace--activo" href="favoritos.html">Tus favoritos</a></li>
+        <li><a class="menu_enlace" href="recetario.html">Recetario</a></li>
+        <li><a class="menu_enlace" href="ayuda.html">Ayuda</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="contenido">
+    <section class="bienvenida">
+      <h1 class="bienvenida_titulo">Tus favoritos</h1>
+      <p class="bienvenida_texto">Los productos que guardas para más adelante.</p>
+    </section>
+
+    <section class="accesos">
+      <article class="tarjeta">
+        <h2 class="tarjeta_titulo">Lista de la compra</h2>
+        <p class="tarjeta_texto">Contenido pendiente de desarrollar.</p>
+      </article>
+      <article class="tarjeta">
+        <h2 class="tarjeta_titulo">Productos guardados</h2>
+        <p class="tarjeta_texto">Contenido pendiente de desarrollar.</p>
+      </article>
+      <article class="tarjeta">
+        <h2 class="tarjeta_titulo">Recomendados</h2>
+        <p class="tarjeta_texto">Contenido pendiente de desarrollar.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="pie_texto">© 2026 Super Selectos · Proyecto de UT1</p>
+  </footer>
+
+</body>
+</html>

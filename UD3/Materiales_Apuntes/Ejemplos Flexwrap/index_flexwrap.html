@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexbox: flex-wrap y tarjetas responsivas</title>
+  <link rel="stylesheet" href="estilos_flexwrap.css">
+</head>
+<body>
+
+  <h1>Flexbox: flex-wrap y tarjetas responsivas</h1>
+  <p class="intro">
+    Cada recuadro punteado es un <strong>contenedor flex</strong> y las tarjetas son sus hijos directos.
+    <strong>Se puede cambiar el ancho de la ventana del navegador</strong> para ver como casi todos los ejemplos reaccionan.
+  </p>
+
+  <!-- ============ 1. flex-wrap ============ -->
+  <section>
+    <h2>1. flex-wrap: ¿encoger o saltar de línea?</h2>
+    <p class="nota">
+      En ambos casos hay 8 tarjetas con <code>width: 160px</code>. No caben todas en una línea.
+    </p>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>flex-wrap: nowrap;</code> (por defecto): las tarjetas se encogen para caber</p>
+      <div class="contenedor nowrap">
+        <div class="tarjeta fija">1</div><div class="tarjeta fija">2</div>
+        <div class="tarjeta fija">3</div><div class="tarjeta fija">4</div>
+        <div class="tarjeta fija">5</div><div class="tarjeta fija">6</div>
+        <div class="tarjeta fija">7</div><div class="tarjeta fija">8</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>flex-wrap: wrap;</code>: las que no caben pasan a una nueva línea</p>
+      <div class="contenedor wrap">
+        <div class="tarjeta fija">1</div><div class="tarjeta fija">2</div>
+        <div class="tarjeta fija">3</div><div class="tarjeta fija">4</div>
+        <div class="tarjeta fija">5</div><div class="tarjeta fija">6</div>
+        <div class="tarjeta fija">7</div><div class="tarjeta fija">8</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. flex shorthand ============ -->
+  <section>
+    <h2>2. La propiedad flex: grow, shrink y basis</h2>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>flex: 0 1 250px;</code>: parten de 250px y <strong>no crecen</strong> (grow = 0)</p>
+      <div class="contenedor wrap">
+        <div class="tarjeta f-0">1</div><div class="tarjeta f-0">2</div><div class="tarjeta f-0">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>flex: 1 1 250px;</code>: parten de 250px y <strong>reparten el espacio sobrante</strong></p>
+      <div class="contenedor wrap">
+        <div class="tarjeta f-1">1</div><div class="tarjeta f-1">2</div><div class="tarjeta f-1">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>flex: 2 1 250px;</code> solo en la tarjeta 2: crece el doble que las demás</p>
+      <div class="contenedor wrap">
+        <div class="tarjeta f-1">1</div><div class="tarjeta f-2">2 (grow: 2)</div><div class="tarjeta f-1">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta">
+        El patrón completo: <code>flex-wrap: wrap;</code> + <code>flex: 1 1 250px;</code> + <code>gap: 16px;</code>
+        = rejilla de tarjetas responsiva
+      </p>
+      <div class="contenedor wrap">
+        <article class="tarjeta f-1">
+          <h3>Tarjeta 1</h3>
+          <p>Parte de 250px, crece si sobra espacio y encoge si falta.</p>
+        </article>
+        <article class="tarjeta f-1">
+          <h3>Tarjeta 2</h3>
+          <p>Si no caben tres por línea, saltan a la siguiente.</p>
+        </article>
+        <article class="tarjeta f-1">
+          <h3>Tarjeta 3</h3>
+          <p>Sin media queries ni contenedores extra.</p>
+        </article>
+        <article class="tarjeta f-1">
+          <h3>Tarjeta 4</h3>
+          <p>La última fila también reparte el espacio sobrante.</p>
+        </article>
+        <article class="tarjeta f-1">
+          <h3>Tarjeta 5</h3>
+          <p>Prueba a estrechar la ventana hasta una sola columna.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. order ============ -->
+  <section>
+    <h2>3. order: reordenar sin tocar el HTML</h2>
+
+    <div class="ejemplo">
+      <p class="etiqueta">
+        En el HTML el orden es 1, 2, 3, pero la tarjeta 3 lleva <code>order: -1;</code>
+      </p>
+      <div class="contenedor">
+        <div class="tarjeta fija">1</div>
+        <div class="tarjeta fija">2</div>
+        <div class="tarjeta fija primero">3 (order: -1)</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta">
+        Caso real: en pantalla ancha, <em>Datos de envío</em> y <em>Pago</em> van en ese orden.
+        En móvil (menos de 650px), <code>.pago { order: -1; }</code> hace que Pago salga primero.
+      </p>
+      <div class="contenedor wrap">
+        <section class="tarjeta f-1 envio">
+          <h3>Datos de envío</h3>
+          <p>Va primero en el HTML.</p>
+        </section>
+        <section class="tarjeta f-1 pago">
+          <h3>Pago</h3>
+          <p>Va segundo en el HTML, pero en móvil se muestra antes.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. gap ============ -->
+  <section>
+    <h2>4. gap: separación sin márgenes manuales</h2>
+
+    <div class="ejemplo">
+      <p class="etiqueta">
+        Con <code>margin-right: 16px;</code> en cada tarjeta: el último margen sobra
+        (observa el hueco a la derecha de la 3)
+      </p>
+      <div class="contenedor sin-relleno">
+        <div class="tarjeta fija con-margen">1</div>
+        <div class="tarjeta fija con-margen">2</div>
+        <div class="tarjeta fija con-margen">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta">
+        Con <code>gap: 16px;</code> en el contenedor: la separación solo aparece <strong>entre</strong> tarjetas
+      </p>
+      <div class="contenedor sin-relleno gap-16">
+        <div class="tarjeta fija">1</div>
+        <div class="tarjeta fija">2</div>
+        <div class="tarjeta fija">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta">
+        Por separado: <code>row-gap: 8px;</code> y <code>column-gap: 40px;</code>
+      </p>
+      <div class="contenedor wrap gap-separado">
+        <div class="tarjeta fija">1</div><div class="tarjeta fija">2</div>
+        <div class="tarjeta fija">3</div><div class="tarjeta fija">4</div>
+        <div class="tarjeta fija">5</div><div class="tarjeta fija">6</div>
+        <div class="tarjeta fija">7</div><div class="tarjeta fija">8</div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

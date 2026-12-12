@@ -1,0 +1,50 @@
+.buscador_boton {
+  padding: 8px 16px;
+  font-family: "El Messiri", Arial, sans-serif;
+  font-size: 15px;
+  background-color: #f7e733;
+  color: #130303;
+  border: 2px solid #f7e733;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.buscador_boton:hover {
+  background-color: #f03a47;
+  border-color: #f03a47;
+  color: white;
+}
+
+.tarjeta {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.tarjeta:hover {
+  border-color: #f03a47;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tarjeta {
+  animation: aparecer 0.6s ease-out both;
+}
+
+.tarjeta:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.tarjeta:nth-child(3) {
+  animation-delay: 0.3s;
+}

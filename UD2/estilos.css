@@ -1,0 +1,19 @@
+h3 {
+    font-weight: bold;
+}
+
+.agotado {
+    background-color: gray;
+}
+
+article p  {
+    font-style: italic;
+}
+
+a:hover {
+    color:blueviolet;
+}
+
+img[alt=""] {
+    border: 1px red solid;
+}

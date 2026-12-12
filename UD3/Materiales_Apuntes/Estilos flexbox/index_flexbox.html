@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexbox: contenedor, ejes y alineación</title>
+  <link rel="stylesheet" href="estilos_flexbox.css">
+</head>
+<body>
+
+  <h1>Flexbox: contenedor, ejes y alineación</h1>
+  <p class="intro">
+    Cada recuadro punteado es un <strong>contenedor flex</strong> y las cajas numeradas son sus
+    <strong>hijos directos</strong>. Debajo de cada ejemplo se indica la regla CSS que se ha aplicado.
+  </p>
+
+  <!-- ============ 1. flex-direction ============ -->
+  <section>
+    <h2>1. El eje principal: flex-direction</h2>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>flex-direction: row;</code></p>
+      <div class="contenedor fila">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>flex-direction: row-reverse;</code></p>
+      <div class="contenedor fila-inversa">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>flex-direction: column;</code></p>
+      <div class="contenedor columna">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>flex-direction: column-reverse;</code></p>
+      <div class="contenedor columna-inversa">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. justify-content ============ -->
+  <section>
+    <h2>2. Alinear en el eje principal: justify-content</h2>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>justify-content: flex-start;</code> (por defecto)</p>
+      <div class="contenedor j-start">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>justify-content: center;</code></p>
+      <div class="contenedor j-center">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>justify-content: flex-end;</code></p>
+      <div class="contenedor j-end">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>justify-content: space-between;</code></p>
+      <div class="contenedor j-between">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>justify-content: space-around;</code></p>
+      <div class="contenedor j-around">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. align-items ============ -->
+  <section>
+    <h2>3. Alinear en el eje transversal: align-items</h2>
+    <p class="nota">
+      Aquí el contenedor tiene una altura fija y las cajas tienen alturas distintas,
+      para que se note el efecto.
+    </p>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>align-items: stretch;</code> (por defecto: las cajas se estiran)</p>
+      <div class="contenedor alto a-stretch">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>align-items: flex-start;</code></p>
+      <div class="contenedor alto a-start">
+        <div class="caja c1">1</div><div class="caja c2">2</div><div class="caja c3">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>align-items: center;</code></p>
+      <div class="contenedor alto a-center">
+        <div class="caja c1">1</div><div class="caja c2">2</div><div class="caja c3">3</div>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta"><code>align-items: flex-end;</code></p>
+      <div class="contenedor alto a-end">
+        <div class="caja c1">1</div><div class="caja c2">2</div><div class="caja c3">3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. Cabecera ============ -->
+  <section>
+    <h2>4. Crear una cabecera</h2>
+    <div class="ejemplo">
+      <p class="etiqueta"><code>justify-content: space-between;</code> + <code>align-items: center;</code></p>
+      <header class="cabecera">
+        <div class="logo">MiWeb</div>
+        <nav class="menu">
+          <a href="#">Inicio</a>
+          <a href="#">Cursos</a>
+          <a href="#">Contacto</a>
+        </nav>
+      </header>
+    </div>
+  </section>
+
+  <!-- ============ 5. Centrar ============ -->
+  <section>
+    <h2>5. Centrar cualquier cosa</h2>
+    <div class="ejemplo">
+      <p class="etiqueta">
+        <code>justify-content: center;</code> + <code>align-items: center;</code> + una altura definida
+        de <code>200px</code> para que quepa en la página)
+      </p>
+      <div class="contenedor centrado">
+        <button class="boton">Estoy centrado</button>
+      </div>
+    </div>
+
+    <div class="ejemplo">
+      <p class="etiqueta">Lo mismo, pero <strong>sin altura</strong>: no hay espacio sobrante, así que no se centra en vertical</p>
+      <div class="contenedor centrado sin-altura">
+        <button class="boton">Estoy centrado solo en horizontal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. Ejes intercambiados ============ -->
+  <section>
+    <h2>6. Cuidado: con column los ejes se intercambian</h2>
+
+    <div class="ejemplo">
+      <p class="etiqueta">
+        <code>flex-direction: column;</code> + <code>justify-content: flex-end;</code> + <code>align-items: flex-start;</code>
+      </p>
+      <div class="contenedor alto columna-intercambio">
+        <div class="caja">1</div><div class="caja">2</div><div class="caja">3</div>
+      </div>
+      <p class="nota">
+        Ahora <code>justify-content</code> mueve las cajas en <strong>vertical</strong> (eje principal)
+        y <code>align-items</code> en <strong>horizontal</strong> (eje transversal).
+      </p>
+    </div>
+  </section>
+
+</body>
+</html>
