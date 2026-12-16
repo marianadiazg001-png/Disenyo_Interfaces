@@ -11,8 +11,8 @@ body {
     "contenido";
   grid-template-rows: auto 1fr;
   font-family: "El Messiri", Arial, sans-serif;
-  color: #130303;
-  background-color: #fafafa;
+  color: #060000;
+  background: linear-gradient(#86d0d8, #36bdcd, #367fcd);
 }
 
 header {
@@ -22,8 +22,9 @@ header {
   align-items: center;
   gap: 6px;
   padding: 40px 20px;
-  background-color: #130303;
+  background-color: #75c5ce;
   text-align: center;
+  border-bottom: 2px solid #130303;
 }
 
 header h1 {
@@ -37,20 +38,20 @@ header h2 {
   margin: 0;
   font-size: 22px;
   font-weight: 500;
-  color: white;
+  color: rgb(0, 0, 0);
 }
 
 header h3 {
   margin: 0;
   font-size: 16px;
   font-weight: 400;
-  color: #bfc0c0;
+  color: #000000;
 }
 
 header cite {
   font-size: 14px;
   font-style: normal;
-  color: #bfc0c0;
+  color: #000000;
 }
 
 main {
@@ -62,9 +63,12 @@ main {
 }
 
 main p {
-  font-size: 18px;
+  font-size: 35px;
+  font-family: "Noto Sans Mono", ui-monospace, monospace;
+  font-style: italic;
   color: #65655e;
   margin-bottom: 24px;
+  text-align: center;
 }
 
 table {
@@ -77,13 +81,12 @@ table {
 }
 
 thead {
-  background-color: #f7e733;
+  background-color: #9b0f0f;
 }
 
 th,
 td {
   padding: 14px 20px;
-  text-align: left;
   font-size: 16px;
 }
 
@@ -108,7 +111,7 @@ tbody th {
 tbody a {
   display: inline-block;
   padding: 6px 14px;
-  background-color: #130303;
+  background-color: #9b0f0f;
   color: white;
   text-decoration: none;
   border-radius: 20px;
