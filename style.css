@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-areas:
+    "cabecera"
+    "contenido";
+  grid-template-rows: auto 1fr;
+  font-family: "El Messiri", Arial, sans-serif;
+  color: #130303;
+  background-color: #fafafa;
+}
+
+header {
+  grid-area: cabecera;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 40px 20px;
+  background-color: #130303;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-family: "Shippori Mincho", Georgia, serif;
+  font-size: 40px;
+  color: #f7e733;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: white;
+}
+
+header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #bfc0c0;
+}
+
+header cite {
+  font-size: 14px;
+  font-style: normal;
+  color: #bfc0c0;
+}
+
+main {
+  grid-area: contenido;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+main p {
+  font-size: 18px;
+  color: #65655e;
+  margin-bottom: 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border: 2px solid #130303;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: #f7e733;
+}
+
+th,
+td {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 16px;
+}
+
+thead th {
+  font-family: "Shippori Mincho", Georgia, serif;
+  font-size: 18px;
+}
+
+tbody tr {
+  border-top: 1px solid #bfc0c0;
+  transition: background-color 0.25s ease;
+}
+
+tbody tr:hover {
+  background-color: #f4f4f4;
+}
+
+tbody th {
+  font-weight: 400;
+}
+
+tbody a {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: #130303;
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 15px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+tbody a:hover {
+  background-color: #f03a47;
+  transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 28px;
+  }
+
+  th,
+  td {
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+}
